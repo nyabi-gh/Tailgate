@@ -123,3 +123,17 @@ function downloadErrorMessage(cause: unknown): string {
   const messages = m().actions.downloadError;
   return known === "storage" || known === "network" ? messages[known] : messages.other;
 }
+
+export function postPageUrl(id: number): string {
+  return `https://e621.net/posts/${id}`;
+}
+
+export async function copyPostLink(post: Post) {
+  try {
+    await navigator.clipboard.writeText(postPageUrl(post.id));
+    notify(m().actions.linkCopied);
+  } catch (cause) {
+    console.error("could not copy the post link", cause);
+    notify(m().actions.copyFailed);
+  }
+}

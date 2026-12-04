@@ -204,6 +204,9 @@ const ko: Messages = {
     saved: (name) => `${name} 저장됨`,
     alreadySaved: (name) => `${name}은(는) 이미 저장되어 있습니다`,
     reveal: isMac ? "Finder에서 보기" : "탐색기에서 보기",
+    copyLink: "링크 복사",
+    linkCopied: "게시물 링크를 복사했습니다.",
+    copyFailed: "링크를 복사하지 못했습니다.",
   },
   popular: {
     scale: "기간",

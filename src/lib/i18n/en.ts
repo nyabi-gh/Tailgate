@@ -203,6 +203,9 @@ const en = {
     saved: (name: string) => `Saved ${name}`,
     alreadySaved: (name: string) => `${name} is already saved`,
     reveal: isMac ? "Show in Finder" : "Show in Explorer",
+    copyLink: "Copy link",
+    linkCopied: "Copied the post link.",
+    copyFailed: "Could not copy the link.",
   },
   popular: {
     scale: "Period",

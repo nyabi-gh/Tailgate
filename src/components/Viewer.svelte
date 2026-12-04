@@ -2,7 +2,8 @@
   import { ChevronLeft, ChevronRight, PanelRightClose, PanelRightOpen, X } from "@lucide/svelte";
   import { currentLocale, m } from "../lib/i18n/index.svelte";
   import { mediaUrl } from "../lib/media";
-  import { download, signedIn, toggleFavorite, vote } from "../lib/actions.svelte";
+  import { copyPostLink, download, signedIn, toggleFavorite, vote } from "../lib/actions.svelte";
+  import { isMac } from "../lib/platform";
   import { setMenu } from "../lib/sets.svelte";
   import { isEditable, onKeys } from "../lib/shortcuts";
   import { showPanelTab, step, toggleComments, togglePanel, viewer, type PanelTab } from "../lib/viewer.svelte";
@@ -38,6 +39,12 @@
   });
 
   function onkeydown(event: KeyboardEvent) {
+    const post = viewer.post;
+    if (post && isCopyLink(event)) {
+      event.preventDefault();
+      if (!event.repeat) copyPostLink(post);
+      return true;
+    }
     if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || isEditable(event.target)) return false;
     const action = keyAction(event);
     if (action === undefined) return false;
@@ -46,6 +53,20 @@
     // favorite or vote is a request to e621).
     if (!event.repeat || event.key === "ArrowLeft" || event.key === "ArrowRight") action();
     return true;
+  }
+
+  /** ⌘C copies the post link unless text is selected, which keeps its own copy. */
+  function isCopyLink(event: KeyboardEvent): boolean {
+    const command = isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
+    return (
+      command &&
+      event.code === "KeyC" &&
+      !event.altKey &&
+      !event.shiftKey &&
+      !event.isComposing &&
+      !isEditable(event.target) &&
+      (window.getSelection()?.isCollapsed ?? true)
+    );
   }
 
   function keyAction(event: KeyboardEvent): (() => void) | undefined {

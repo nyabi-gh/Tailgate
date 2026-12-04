@@ -1,9 +1,28 @@
 <script lang="ts">
-  import { ArrowDown, ArrowUp, CircleAlert, Download, ExternalLink, Heart, Layers, LoaderCircle } from "@lucide/svelte";
-  import { download, downloadProgress, signedIn, toggleFavorite, vote } from "../lib/actions.svelte";
+  import {
+    ArrowDown,
+    ArrowUp,
+    CircleAlert,
+    Download,
+    ExternalLink,
+    Heart,
+    Layers,
+    Link,
+    LoaderCircle,
+  } from "@lucide/svelte";
+  import {
+    copyPostLink,
+    download,
+    downloadProgress,
+    postPageUrl,
+    signedIn,
+    toggleFavorite,
+    vote,
+  } from "../lib/actions.svelte";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import { currentLocale, m } from "../lib/i18n/index.svelte";
   import type { Post, TagCategory } from "../lib/posts";
+  import { shortcutLabel } from "../lib/platform";
   import { learnPoolNames, poolName } from "../lib/pools.svelte";
   import { rememberCategories } from "../lib/search.svelte";
   import { setMenu } from "../lib/sets.svelte";
@@ -61,6 +80,8 @@
   const action =
     "flex h-8 items-center gap-1.5 rounded-md px-2.5 font-medium transition-colors hover:bg-hover disabled:opacity-60";
 
+  const idAction = "grid size-7 place-items-center rounded-md text-dim transition-colors hover:bg-hover hover:text-ink";
+
   function open(url: string) {
     openUrl(url).catch((cause) => console.error("could not open a link", cause));
   }
@@ -76,10 +97,18 @@
     <div class="flex items-center gap-1">
       <h2 class="text-lg font-strong">#{post.id}</h2>
       <button
-        class="grid size-7 place-items-center rounded-md text-dim transition-colors hover:bg-hover hover:text-ink"
+        class={idAction}
+        aria-label={m().actions.copyLink}
+        title="{m().actions.copyLink} ({shortcutLabel('C')})"
+        onclick={() => copyPostLink(post)}
+      >
+        <Link size={15} strokeWidth={1.75} />
+      </button>
+      <button
+        class={idAction}
         aria-label={m().viewer.onE621}
         title={m().viewer.onE621}
-        onclick={() => open(`https://e621.net/posts/${post.id}`)}
+        onclick={() => open(postPageUrl(post.id))}
       >
         <ExternalLink size={15} strokeWidth={1.75} />
       </button>
