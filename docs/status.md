@@ -182,7 +182,7 @@
 ## 다음 할 일
 
 1. **v0.1.3 화면 확인**: 개발 앱이나 설치본에서 검색·인기·즐겨찾기·풀·세트 격자, 뷰어의 태그 카테고리·샘플·동영상이 보이는지 본다(2026-11-23 `api_probe`로만 확인). v0.1.2 설치본이 있으면 앱 안 업데이트로 0.1.3을 받아 본다(업데이트 확인은 게시물 API를 쓰지 않아 v0.1.2에서도 된다).
-1. **공개한 설치본 확인**: v0.1.0(새 키), v0.1.1, v0.1.2 v0.1.3, v0.1.4 모두 설치해 보지 않고 공개했다(아래 명령의 `v0.1.1`은 `v0.1.4`로 바꿔 쓴다). 첫 v0.1.0을 설치해 둔 기기가 있으면 v0.1.1을 덮어 설치한다(옛 키를 믿어 업데이트를 받지 못한다). DMG(`gh release download v0.1.1 --repo nyabi-gh/Tailgate --pattern "*.dmg" --dir ~/Downloads`)를 README대로 설치하고, Windows는 `--pattern "*-setup.exe"`로 받아 설치한다(SmartScreen 경고, 자격 증명 관리자). 설치한 Windows 앱에서 터널(WireGuard·Mullvad)·동영상 재생도 본다.
+1. **공개한 설치본 확인**: v0.1.0(새 키), v0.1.1, v0.1.2, v0.1.3, v0.1.4 모두 설치해 보지 않고 공개했다(아래 명령의 `v0.1.1`은 `v0.1.4`로 바꿔 쓴다). 첫 v0.1.0을 설치해 둔 기기가 있으면 v0.1.1을 덮어 설치한다(옛 키를 믿어 업데이트를 받지 못한다). DMG(`gh release download v0.1.1 --repo nyabi-gh/Tailgate --pattern "*.dmg" --dir ~/Downloads`)를 README대로 설치하고, Windows는 `--pattern "*-setup.exe"`로 받아 설치한다(SmartScreen 경고, 자격 증명 관리자). 설치한 Windows 앱에서 터널(WireGuard·Mullvad)·동영상 재생도 본다.
 2. **앱 안 업데이트 확인**: 새 키 v0.1.0이나 v0.1.1 설치본이 있으면 v0.1.2로 업데이트해 본다. 없으면 0.1.3 때 확인한다. 두 플랫폼에서 업데이트가 받아지고 설치되는지, macOS는 ad-hoc 서명이라 업데이트 뒤 키체인 허용 창이 다시 뜨는지, Windows는 NSIS `passive` 설치가 앱을 닫고 진행하는지. 다음 릴리스부터는 공개 전에 초안을 설치하고 업데이트를 끝까지 해 본다. 서명 키(`~/.tauri/tailgate.key`와 암호)를 서로 다른 두 곳에 백업하고 복원을 시험한다(더미 파일 서명·검증). 배포 순서: `src-tauri/Cargo.toml` 버전을 올리고 `cargo check`(`src-tauri`)로 `Cargo.lock`의 `tailgate` 버전도 갱신해 둘을 함께 커밋·푸시(lock을 빠뜨리면 CI의 `--locked`가 실패한다), CI 통과 뒤 `git tag -a v<버전>`(메시지가 릴리스 노트이자 업데이트 시트의 노트) → `git push origin v<버전>` → 초안 확인 → `gh release edit v<버전> --repo nyabi-gh/Tailgate --draft=false`(공개해야 `releases/latest`에 잡힌다). 버전 번호는 다시 쓰지 않는다.
 3. 사용자 확인(위 "남은 일" 첫 항목).
 4. 그 뒤: 2단계(report.md 3절).
